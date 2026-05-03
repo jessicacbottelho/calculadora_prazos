@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Prazos Processuais 2026</title>
+    <!-- Propriedade Intelectual: Este código pertence ao Usuário/Escritório -->
+    <meta name="author" content="Propriedade Privada do Usuário">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --marsala: #722F37; /* Vermelho Jurídico */
+            --gold: #C5A059;
+            --chumbo: #2C3E50;
+            --bg-body: #F4F4F4;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--chumbo);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--marsala);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            opacity: 0.8;
+            font-weight: 300;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -2rem auto 3rem auto;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+            color: var(--marsala);
+            letter-spacing: 1px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            font-size: 1rem;
+            background: #FAFAFA;
+            color: var(--chumbo);
+        }
+
+        button {
+            grid-column: span 2;
+            padding: 1.2rem;
+            background-color: var(--marsala);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        button:hover {
+            background-color: #5a242b;
+            box-shadow: 0 5px 15px rgba(114, 47, 55, 0.4);
+        }
+
+        /* Resultados */
+        .result-section {
+            display: none;
+            margin-top: 3rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .deadline-card {
+            border: 1px solid #EEE;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: var(--chumbo);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            background: #fdfdfd;
+            border-bottom: 1px solid #EEE;
+        }
+
+        .step-box {
+            padding: 1.5rem;
+            text-align: center;
+            border-right: 1px solid #EEE;
+        }
+
+        .step-box:last-child { border-right: none; }
+
+        .step-box span {
+            display: block;
+            font-size: 0.75rem;
+            color: #7f8c8d;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-box strong {
+            font-size: 1.2rem;
+            color: var(--marsala);
+        }
+
+        .main-deadline {
+            padding: 3rem;
+            text-align: center;
+            background: #FFF9F9;
+        }
+
+        .main-deadline h2 {
+            font-size: 3.5rem;
+            margin: 1rem 0;
+            color: var(--marsala);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .transito-box {
+            background: var(--gold);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Detalhamento do Cálculo (Audit Log) */
+        .audit-log {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            border: 1px solid #EEE;
+            padding: 1rem;
+            background: #FAFAFA;
+        }
+
+        .audit-log h4 {
+            margin-top: 0;
+            color: var(--chumbo);
+            border-bottom: 1px solid #DDD;
+            padding-bottom: 0.5rem;
+        }
+
+        .log-entry {
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #F1F1F1;
+        }
+
+        .log-entry.skipped { color: #999; text-decoration: line-through; }
+        .log-entry.counted { color: #27ae60; font-weight: 600; }
+
+        .error-box {
+            background: #FDEDEC;
+            color: #C0392B;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            display: none;
+            border-left: 5px solid #C0392B;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .grid-inputs, .steps-container { grid-template-columns: 1fr; }
+            .container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Calculadora de Prazos Processuais</h1>
+    <p>Calendário Judiciário 2026 - Atualizado com Normas dos Tribunais</p>
+</header>
+
+<div class="container">
+    <div id="errorBox" class="error-box"></div>
+
+    <div class="grid-inputs">
+        <div class="form-group">
+            <label for="tribunal">Tribunal Selecionado</label>
+            <select id="tribunal">
+                <option value="TJAM">TJAM - Amazonas</option>
+                <option value="TJSP">TJSP - São Paulo</option>
+                <option value="TJMG">TJMG - Minas Gerais</option>
+                <option value="TJRJ">TJRJ - Rio de Janeiro</option>
+                <option value="TJDFT">TJDFT - Distrito Federal</option>
+                <option value="TJBA">TJBA - Bahia</option>
+                <option value="TJPR">TJPR - Paraná</option>
+                <option value="TJRS">TJRS - Rio Grande do Sul</option>
+                <option value="TJCE">TJCE - Ceará</option>
+                <option value="TJPE">TJPE - Pernambuco</option>
+                <option value="TJPA">TJPA - Pará</option>
+                <option value="TJSC">TJSC - Santa Catarina</option>
+                <option value="TJES">TJES - Espírito Santo</option>
+                <option value="TJGO">TJGO - Goiás</option>
+                <option value="TJMT">TJMT - Mato Grosso</option>
+                <option value="TJMS">TJMS - Mato Grosso do Sul</option>
+                <option value="TJPI">TJPI - Piauí</option>
+                <option value="TJMA">TJMA - Maranhão</option>
+                <option value="TJRN">TJRN - Rio Grande do Norte</option>
+                <option value="TJPB">TJPB - Paraíba</option>
+                <option value="TJAL">TJAL - Alagoas</option>
+                <option value="TJSE">TJSE - Sergipe</option>
+                <option value="TJAC">TJAC - Acre</option>
+                <option value="TJRR">TJRR - Roraima</option>
+                <option value="TJTO">TJTO - Tocantins</option>
+                <option value="TJAP">TJAP - Amapá</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="prazoDias">Prazo em Dias Úteis</label>
+            <select id="prazoDias">
+                <option value="10">10 Dias (Juizado Especial / Agravos)</option>
+                <option value="15">15 Dias (Contestações / Apelações / Comum)</option>
+                <option value="5">05 Dias (Embargos de Declaração)</option>
+            </select>
+        </div>
+
+        <div class="form-group" style="grid-column: span 2;">
+            <label for="dataD0">Data da Disponibilização no DJEN (D0)</label>
+            <input type="date" id="dataD0">
+        </div>
+
+        <button onclick="executarCalculo()">Calcular Prazo com Detalhes</button>
+    </div>
+
+    <div id="resultArea" class="result-section">
+        <div class="deadline-card">
+            <div class="card-header">Memória de Cálculo Processual</div>
+            <div class="steps-container">
+                <div class="step-box">
+                    <span>Disponibilização (D0)</span>
+                    <strong id="resD0">-</strong>
+                </div>
+                <div class="step-box">
+                    <span>Publicação (D1)</span>
+                    <strong id="resD1">-</strong>
+                </div>
+                <div class="step-box">
+                    <span>Início da Contagem (D2)</span>
+                    <strong id="resD2">-</strong>
+                </div>
+            </div>
+
+            <div class="main-deadline">
+                <span>TERMO FINAL (AD QUEM)</span>
+                <h2 id="resFinal">-</h2>
+                <p id="resSumario">Tribunal: TJAM | Prazo: 15 dias</p>
+            </div>
+
+            <div class="transito-box">
+                PRÓXIMO DIA ÚTIL (Previsão de Trânsito): <span id="resTransito">-</span>
+            </div>
+        </div>
+
+        <div class="audit-log">
+            <h4>Detalhamento Dia a Dia (Conferência)</h4>
+            <div id="logContent">
+                <!-- Log gerado via JS -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p><strong>Aviso de Propriedade:</strong> Este software e seu código-fonte são de propriedade exclusiva do Usuário contratante.</p>
+    <p>&copy; 2026 Calculadora Processual de Prazos | Todos os Direitos Reservados.</p>
+</footer>
+
+<script>
+    // Banco de Dados Jurídico 2026
+    const holidays2026 = {
+        "GERAL": [
+            "01/01/2026", "02/01/2026", "05/01/2026", "06/01/2026", // Fim do recesso
+            "16/02/2026", "17/02/2026", "18/02/2026", // Carnaval
+            "02/04/2026", "03/04/2026", // Semana Santa
+            "21/04/2026", "01/05/2026", "04/06/2026", 
+            "11/08/2026", // Dia do Magistrado (Feriado Forense Nacional)
+            "07/09/2026", "12/10/2026", "02/11/2026", "15/11/2026", "20/11/2026", 
+            "08/12/2026", "25/12/2026"
+        ],
+        "TJAM": ["20/04/2026", "05/09/2026", "28/10/2026", "07/12/2026"],
+        "TJSP": ["20/04/2026", "05/06/2026", "09/07/2026", "10/07/2026", "10/08/2026", "07/12/2026"],
+        "TJMG": ["20/04/2026", "05/06/2026", "30/10/2026", "07/12/2026"],
+        "TJBA": ["20/04/2026", "24/06/2026", "02/07/2026"],
+        "TJDFT": ["20/04/2026", "05/06/2026", "10/08/2026", "30/10/2026", "07/12/2026"]
+    };
+
+    let logItems = [];
+
+    function isBusinessDay(date, court) {
+        const dow = date.getDay();
+        const dateStr = date.toLocaleDateString('pt-BR');
+        
+        if (dow === 0 || dow === 6) {
+            logItems.push({date: dateStr, status: 'skipped', reason: 'Fim de semana'});
+            return false;
+        }
+        
+        if (holidays2026["GERAL"].includes(dateStr)) {
+            logItems.push({date: dateStr, status: 'skipped', reason: 'Feriado Nacional / Forense'});
+            return false;
+        }
+        
+        if (holidays2026[court] && holidays2026[court].includes(dateStr)) {
+            logItems.push({date: dateStr, status: 'skipped', reason: 'Feriado Estadual / Ponto Facultativo'});
+            return false;
+        }
+
+        // Recesso Final de Ano
+        const day = date.getDate();
+        const month = date.getMonth();
+        if (month === 11 && day >= 20) {
+            logItems.push({date: dateStr, status: 'skipped', reason: 'Recesso Forense'});
+            return false;
+        }
+
+        return true;
+    }
+
+    function getNextBusinessDay(date, court, skipLog = false) {
+        let next = new Date(date);
+        do {
+            next.setDate(next.getDate() + 1);
+        } while (!isBusinessDay(next, court));
+        return next;
+    }
+
+    function executarCalculo() {
+        const tribunal = document.getElementById('tribunal').value;
+        const prazoAlvo = parseInt(document.getElementById('prazoDias').value);
+        const inputDate = document.getElementById('dataD0').value;
+        const errorBox = document.getElementById('errorBox');
+        const resultArea = document.getElementById('resultArea');
+        const logContainer = document.getElementById('logContent');
+
+        if (!inputDate) {
+            errorBox.innerText = "Por favor, insira a data de disponibilização.";
+            errorBox.style.display = "block";
+            return;
+        }
+
+        const d0 = new Date(inputDate + 'T12:00:00');
+        if (d0.getDay() === 0 || d0.getDay() === 6) {
+            errorBox.innerText = "ERRO: A data de disponibilização no DJEN deve ser um dia útil (segunda a sexta).";
+            errorBox.style.display = "block";
+            resultArea.style.display = "none";
+            return;
+        }
+
+        errorBox.style.display = "none";
+        logItems = []; // Reseta log
+
+        // D1: Publicação
+        const d1 = getNextBusinessDay(d0, tribunal);
+        const d1Str = d1.toLocaleDateString('pt-BR');
+
+        // D2: Início da Contagem
+        const d2 = getNextBusinessDay(d1, tribunal);
+        const d2Str = d2.toLocaleDateString('pt-BR');
+
+        // Contagem dos Dias Úteis
+        let diasContados = 1;
+        let dataFinal = new Date(d2);
+        logItems.push({date: d2Str, status: 'counted', reason: `Dia 1 (Início - D2)`});
+
+        while (diasContados < prazoAlvo) {
+            dataFinal.setDate(dataFinal.getDate() + 1);
+            if (isBusinessDay(dataFinal, tribunal)) {
+                diasContados++;
+                logItems.push({date: dataFinal.toLocaleDateString('pt-BR'), status: 'counted', reason: `Dia ${diasContados}`});
+            }
+        }
+
+        const transito = getNextBusinessDay(dataFinal, tribunal);
+
+        // Preencher UI
+        document.getElementById('resD0').innerText = d0.toLocaleDateString('pt-BR');
+        document.getElementById('resD1').innerText = d1Str;
+        document.getElementById('resD2').innerText = d2Str;
+        document.getElementById('resFinal').innerText = dataFinal.toLocaleDateString('pt-BR');
+        document.getElementById('resTransito').innerText = transito.toLocaleDateString('pt-BR');
+        document.getElementById('resSumario').innerText = `Tribunal: ${tribunal} | Prazo: ${prazoAlvo} dias úteis | Regra: CPC/2015`;
+
+        // Gerar Log Visual
+        logContainer.innerHTML = logItems.map(item => `
+            <div class="log-entry ${item.status}">
+                [${item.date}] - ${item.reason} ${item.status === 'counted' ? '✓' : '✗'}
+            </div>
+        `).join('');
+
+        resultArea.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
